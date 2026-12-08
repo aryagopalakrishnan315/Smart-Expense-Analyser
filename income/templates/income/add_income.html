@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Income - Smart Expense Analyzer</title>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --success: #10b981;
+            --success-hover: #059669;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
+        .navbar-logo {
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .navbar-title { font-size: 18px; font-weight: 700; }
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .nav-link { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 6px; }
+        .nav-link:hover, .nav-link.active { color: white; background: rgba(255, 255, 255, 0.12); }
+
+        .container { max-width: 520px; margin: 40px auto; padding: 0 20px; }
+        .form-card {
+            background: white;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .form-header { text-align: center; margin-bottom: 24px; }
+        .form-header h1 { font-size: 22px; font-weight: 700; }
+        .form-header p { color: var(--text-muted); font-size: 13.5px; margin-top: 4px; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 8px; }
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-control:focus { outline: none; border-color: var(--success); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15); }
+        textarea.form-control { height: 80px; resize: vertical; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .checkbox-group input { width: 18px; height: 18px; accent-color: var(--success); cursor: pointer; }
+        .checkbox-group label { margin-bottom: 0; font-size: 13px; cursor: pointer; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-submit:hover { background: var(--success-hover); transform: translateY(-1px); }
+
+        .back-link { text-align: center; margin-top: 20px; font-size: 13.5px; }
+        .back-link a { color: var(--text-muted); text-decoration: none; }
+        .back-link a:hover { color: var(--text-main); text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            <div class="navbar-logo">₹</div>
+            <span class="navbar-title">Smart Expense Analyzer</span>
+        </a>
+        <nav class="nav-links">
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'expense:expense_list' %}" class="nav-link">Expenses</a>
+            <a href="{% url 'income:income_list' %}" class="nav-link active">Incomes</a>
+            <a href="{% url 'budget:set_budget' %}" class="nav-link">Budget</a>
+            <a href="{% url 'prediction:dashboard' %}" class="nav-link">AI Forecast</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Log Income</h1>
+                <p>Record salary, bonus, interest, or consulting earnings</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Amount (₹) *</label>
+                    <input type="number" name="amount" step="0.01" min="0.01" placeholder="50000.00" class="form-control" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label>Source / Payee *</label>
+                    <input type="text" name="source" placeholder="Monthly Salary / Freelance Client" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" name="date" value="{{ today_str }}" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description (Optional)</label>
+                    <textarea name="description" placeholder="Net salary credited after tax deductions" class="form-control"></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="is_recurring" name="is_recurring">
+                    <label for="is_recurring">
+                        <strong>Set up as a recurring income stream</strong>
+                        <div style="font-size: 11.5px; color: var(--text-muted); margin-top: 2px;">Automatically repeats every month on this date</div>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">+ Record Income</button>
+            </form>
+
+            <div class="back-link">
+                <a href="{% url 'income:income_list' %}">← Back to Incomes List</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

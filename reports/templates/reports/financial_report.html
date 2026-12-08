@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Report</title>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+
+        .navbar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
+        .navbar-logo {
+            background: #4f46e5;
+            color: white;
+            font-weight: 800;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .navbar-title { font-size: 18px; font-weight: 700; }
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .nav-link { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 6px; }
+        .nav-link:hover, .nav-link.active { color: white; background: rgba(255, 255, 255, 0.12); }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .filter,
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .filter {
+            text-align: center;
+        }
+
+        .filter input {
+            padding: 9px;
+            margin: 5px;
+        }
+
+        .filter button {
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 16px;
+        }
+
+        .amount {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .income {
+            color: #16a34a;
+        }
+
+        .expense {
+            color: #dc2626;
+        }
+
+        .balance {
+            color: #2563eb;
+        }
+
+        .budget {
+            color: #9333ea;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        .income-table td:last-child {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .expense-table td:last-child {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #777;
+            padding: 10px 0;
+        }
+
+        .actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-pdf {
+    background: #dc2626;
+}
+
+.btn-pdf:hover {
+    background: #b91c1c;
+}
+
+.btn-excel {
+    background: #16a34a;
+}
+
+.btn-excel:hover {
+    background: #15803d;
+}
+
+.btn-back {
+    background: #374151;
+}
+
+.btn-back:hover {
+    background: #1f2937;
+} 
+
+        @media (max-width: 850px) {
+            .summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            <div class="navbar-logo">₹</div>
+            <span class="navbar-title">Smart Expense Analyzer</span>
+        </a>
+        <nav class="nav-links">
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'expense:expense_list' %}" class="nav-link">Expenses</a>
+            <a href="{% url 'income:income_list' %}" class="nav-link">Incomes</a>
+            <a href="{% url 'budget:set_budget' %}" class="nav-link">Budget</a>
+            <a href="{% url 'prediction:dashboard' %}" class="nav-link">AI Forecast</a>
+            <a href="{% url 'financial_report' %}" class="nav-link active">Reports</a>
+            <a href="{% url 'notifications:list' %}" class="nav-link">Alerts</a>
+        </nav>
+        <div>
+            <a href="{% url 'logout' %}" style="color: #f87171; text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 12px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px;">Logout</a>
+        </div>
+    </header>
+
+<div class="container">
+
+    <h1>Financial Report</h1>
+
+    <!-- Report Filter -->
+    <div class="filter">
+
+        <form method="GET">
+
+            <label>
+                Month:
+                <input
+                    type="number"
+                    name="month"
+                    min="1"
+                    max="12"
+                    value="{{ selected_month }}"
+                    required
+                >
+            </label>
+
+            <label>
+                Year:
+                <input
+                    type="number"
+                    name="year"
+                    min="2020"
+                    max="2100"
+                    value="{{ selected_year }}"
+                    required
+                >
+            </label>
+
+            <button type="submit">
+                Generate Report
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Financial Summary -->
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Income</h3>
+            <div class="amount income">
+                ₹{{ total_income }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Total Expense</h3>
+            <div class="amount expense">
+                ₹{{ total_expense }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Remaining Balance</h3>
+            <div class="amount balance">
+                ₹{{ remaining_balance }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Monthly Budget</h3>
+            <div class="amount budget">
+                ₹{{ monthly_budget }}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Income Details -->
+    <div class="section">
+
+        <h2>Income Details</h2>
+
+        {% if income_records %}
+
+        <div class="table-container">
+
+            <table class="income-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Source</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for income in income_records %}
+
+                    <tr>
+                        <td>{{ income.date }}</td>
+
+                        <td>
+                            {{ income.source }}
+                        </td>
+
+                        <td>
+                            {% if income.description %}
+                                {{ income.description }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            ₹{{ income.amount }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No income records found for this month.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Expense Details -->
+    <div class="section">
+
+        <h2>Expense Details</h2>
+
+        {% if expense_records %}
+
+        <div class="table-container">
+
+            <table class="expense-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for expense in expense_records %}
+
+                    <tr>
+                        <td>{{ expense.date }}</td>
+
+                        <td>
+                            {{ expense.get_category_display }}
+                        </td>
+
+                        <td>
+                            {% if expense.description %}
+                                {{ expense.description }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            ₹{{ expense.amount }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No expense records found for this month.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Category Summary -->
+    <div class="section">
+
+        <h2>Category-wise Expense Summary</h2>
+
+        {% if category_expenses %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Total Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in category_expenses %}
+
+                    <tr>
+                        <td>
+                            {{ item.category|title }}
+                        </td>
+
+                        <td>
+                            ₹{{ item.total }}
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="empty">
+            No expense data available for this month.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Budget Information -->
+    <div class="section">
+
+        <h2>Budget Information</h2>
+
+        <table>
+
+            <tr>
+                <th>Monthly Budget</th>
+                <td>₹{{ monthly_budget }}</td>
+            </tr>
+
+            <tr>
+                <th>Total Expense</th>
+                <td>₹{{ total_expense }}</td>
+            </tr>
+
+            <tr>
+                <th>Remaining Budget</th>
+                <td>₹{{ remaining_budget }}</td>
+            </tr>
+
+        </table>
+
+    </div>
+<div class="actions">
+
+    <a href="{% url 'financial_report_pdf' %}?month={{ selected_month }}&year={{ selected_year }}"
+       class="btn btn-pdf">
+        📄 Download PDF
+    </a>
+
+    <a href="{% url 'financial_report_excel' %}?month={{ selected_month }}&year={{ selected_year }}"
+       class="btn btn-excel">
+        📊 Download Excel
+    </a>
+
+    <a href="{% url 'dashboard' %}" class="btn btn-back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+
+    </div>
+
+</div>
+
+</body>
+</html>

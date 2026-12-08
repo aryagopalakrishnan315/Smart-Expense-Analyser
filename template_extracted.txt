@@ -1,0 +1,135 @@
+Master of Computer Applications
+S3 MCA A250201/CA330V MINI PROJECT
+Mini Project Report - Detailed Format
+Each student is required to prepare a comprehensive report about the project. The report should contain a minimum of 50 pages describing the topic selected. The report should be in the format as described below.
+Order of Pages
+Front Page
+Bonafide Certificate 
+Declaration
+Acknowledgement
+Abstract (one page)
+Contents  Page
+ List of symbols
+ List of abbreviations, if any 
+ List of figures, if any 
+             List of tables, if any 
+          
+Chapter 1 
+….…
+….
+Chapter 2
+ …………………………………… 
+ ……………………………………
+Chapter N-1
+Chapter N:  Conclusion
+References 
+Appendix or Appendices 
+The report should be in A4 size paper- One-sided spiral bound, white colour. 
+Number of copies (hard copy) – 2 
+Acknowledgement
+One page Acknowledgement typed with 1.5 line spacing, Font Style Times New Roman and Font Size 14. Acknowledgement should be prepared by the wordings of the student showing their gratitude towards Principal,  HOD, Project coordinator, Project guide, department, friends, family.
+Abstract
+One page synopsis, it should summarise the aims, conclusions and implications of the topic, typed with 1.5 line spacing, Font Style Times New Roman and Font Size 12.
+TYPING INSTRUCTIONS:
+One and a half line spacing should be used for typing the general text. The general text shall be justified and typed in the Font style ‘Times New Roman’ and Font size 12.  
+Heading shall be typed in the Font style ‘Times New Roman’ and Font size 14 and bold.
+Subheading shall be typed in the Font style ‘Times New Roman’ and Font size 12 and bold. 
+Table of Contents
+The table of contents should list all material following it as well as any material, which precedes it. One and a half line spacing should be adopted. The contents should list the chapter headings, sections and subsections of the different chapters along with page numbers of each. It should be possible to get a complete picture of the report by looking at the contents.
+List of symbols
+  List of symbols used such as µ, ᵩ etc. and what they represent
+List of abbreviations
+List the full form of the abbreviations used.
+List of figures
+List the number and captions of the figures with page numbers.
+List of tables
+List the number and titles of the tables with page numbers.
+Page numbering
+ The preliminary parts are numbered in roman numerals (i, ii,iii etc). 
+The first page of the first chapter (Introduction) onwards will be numbered in Arabic numerals 1 2 3 etc.  
+6. Chapters
+The chapters may be broadly divided into 3 parts (i) Introductory chapter (ii) Main theme of the topic (iii) and Summary or Conclusions
+7. References 
+All references include 
+title, publisher if it’s a book, 
+journal name, page number and edition if it’s a journal and year of publication. (Format is shown below)
+ Magazine & Newspaper Articles
+Format: Author's last name, first initial. (Publication year). Article title. Periodical title, volume number(issue number if available), inclusive pages
+Examples: 
+[1]Harlow, H. F. (1983). Fundamentals for preparing psychology journal articles. Journal of  Comparative and Physiological Psychology, 55, 893-896.
+ Online periodical:
+Format:
+Online periodical:
+Author's name. (Publication year). Title of article. Title of Periodical, volume number, Retrieved month day, year, from full URL
+Online document:
+Author's name. (Publication year). Title of work. Retrieved month day, year, from full URL
+Examples:
+[2]Devitt, T. (2001). Lightning injures four at a music festival. Why? Files. Retrieved January 23, 2002, from http://whyfiles.org/137lightning/index.html
+[3]Dove, R. (1998). Lady freedom among us. The Electronic Text Center. Retrieved June 19, 1998, from Alderman Library, University of Virginia website: http://etext.lib.virginia.edu/ subjects/afam.html
+8. Appendices (Optional)
+Suggested Font Sizes
+Suggested Font sizes Details 
+Font Type 
+Font size 
+Spacing 
+First page 
+Times New Roman 
+18pt bold capitals 
+Centered 
+(Adjustable spacing) 
+Chapter headings with chapter number on top 
+Times New Roman 
+16pt bold capitals 
+Centered 
+Section headings 
+Times New Roman 
+14pt bold capitals 
+Left adjusted 
+Subsection headings 
+Times New Roman 
+12pt. sentence case 
+Left adjusted 
+Paragraph headings 
+Times New Roman 
+12pt.bold sentence case 
+Left adjusted 
+Body of report
+Times New Roman 
+12 pt 
+Adjusted on both left and right and with 1.5 spacing for text and double spacing for equations 
+Margins 
+Left Margin 
+25mm 
+To accommodate binding area 
+Right Margin 
+24mm 
+Top
+24mm 
+Bottom 
+24mm 
+General Notes:
+-Single column format and print only on one side.
+-Use 1.5 spacing for the continuous text.
+-Minimum margin: - Binding side-30mm and 24mm on all the sides.
+-Full justification of all texts.
+-Ensure that each new paragraph is clearly indicated.
+-Ensure that each new section head is separated by a double space.
+-Use 12 pt font Times New Roman for the continuous text (except headings) in MS Word.
+-Chapter/section headings shall be as per the fonts shown in the sample report structure.
+-All chapters to be start on a fresh page.
+-Follow internationally accepted symbols, rules and conventions.
+Numbering sections, subsections, equations, figures etc 
+ 
+ It is common practice to use decimal numbering in the report. If the chapter number is 2, the section numbers will be 2.1, 2.2, 2.3 etc. The subsections in section 2.2 will be numbered as 2.2.1, 2.2.2 etc. Unless essential, it is not necessary to use numbers to lower levels than three stages. Headings of paragraphs below the subsections may be bold faced and in sentence case.  
+Similarly, it is useful and convenient to number the figures also chapter-wise. The figures in chapter 4 will be numbered Fig.4.1, Fig 4.2 etc. This helps you in assembling the figures and putting it in proper order. Similarly, the tables also numbered as Table 4.1 Table 4.2 etc. Usually the figure captions are written below the figure and table captions on top of the table. All figures should have proper description by legends, title of the axes and any other information to make the figures self-explanatory. Figures in colour are not essential, but if it is essential, can be given. The same numbering scheme can be used for equations also. Only thing to be remembered is that references to the figures are made like Fig 4.2 and equations as   Eqn(5.8) and tables as Table 3.8. If there are some appendices, these can be numbered as A1, A2, A3 etc. The equations in these appendices can be numbered as (A1.1), (A2.3) etc. All figures and tables must be in place in the text near, but not before, where they are first mentioned.
+References can be numbered as 1, 2, 3 etc in the order in which they are referred to in the body of the report. A typical reference in the body of the report will appear as “as stated in  [3] or  in [3] – [5] “etc. 
+Margins Header and Footer
+Box type margins from Chap 1
+Header: 
+<MCA 2025-27 Batch> <Left alignment><times new roman> <Font size 10”>
+<Project Title> <Right alignment><times new roman><Font size 10”>
+First letter of every word to be capital
+Eg: Study of Machine Learning with SVM
+Footer: 
+Department of Computer Applications, MITS<Left alignment><times new roman><Font size 10”>
+<Page No: ><Right alignment><times new roman><Font size 10”>

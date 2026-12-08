@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Expense & Budget Prediction - Smart Expense Analyzer</title>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #e0e7ff;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --warning: #f59e0b;
+            --warning-light: #fef3c7;
+            --info: #0ea5e9;
+            --info-light: #e0f2fe;
+            --purple: #8b5cf6;
+            --purple-light: #f3e8ff;
+            --card-bg: #ffffff;
+            --bg-page: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* Top Navbar */
+        .navbar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .navbar-logo {
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .navbar-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 24px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-title h1 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .badge-ai {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Flash Messages */
+        .messages {
+            margin-bottom: 24px;
+        }
+
+        .message-alert {
+            padding: 14px 20px;
+            border-radius: 8px;
+            background: var(--success-light);
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Risk Banner */
+        .risk-banner {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .risk-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .risk-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+
+        .risk-info h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .risk-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .risk-meta {
+            text-align: right;
+        }
+
+        .risk-meta-number {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .risk-meta-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Forecast Summary Grid */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-val {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        .card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Section Layouts */
+        .section-header {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 860px) {
+            .charts-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-box {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-box-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .chart-box-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .chart-canvas-wrap {
+            position: relative;
+            flex: 1;
+            min-height: 260px;
+        }
+
+        /* Next Month Recommended Budget Card */
+        .rec-budget-card {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.3);
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .rec-budget-info h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #c7d2fe;
+            margin-bottom: 6px;
+        }
+
+        .rec-budget-amount {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .rec-budget-note {
+            font-size: 13px;
+            color: #e0e7ff;
+            margin-top: 8px;
+            max-width: 550px;
+        }
+
+        .btn-apply {
+            background: white;
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s;
+        }
+
+        .btn-apply:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Insights Grid */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .insight-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .insight-icon {
+            font-size: 24px;
+            line-height: 1;
+            padding: 8px;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .insight-content h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .insight-content p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        /* Category Prediction Table */
+        .table-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 14px 16px;
+            font-size: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cat-badge {
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .num-bold {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navbar -->
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            <div class="navbar-logo">₹</div>
+            <div class="navbar-title">Smart Expense Analyzer</div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'expense:expense_list' %}" class="nav-link">Expenses</a>
+            <a href="{% url 'income:income_list' %}" class="nav-link">Incomes</a>
+            <a href="{% url 'budget:set_budget' %}" class="nav-link">Budget</a>
+            <a href="{% url 'prediction:dashboard' %}" class="nav-link" style="color: white; font-weight: 700; background: rgba(255,255,255,0.12);">AI Forecast</a>
+            <a href="{% url 'financial_report' %}" class="nav-link">Reports</a>
+            <a href="{% url 'notifications:list' %}" class="nav-link">Alerts</a>
+            <a href="{% url 'logout' %}" class="nav-link" style="color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px; padding: 4px 10px;">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title">
+                <h1>AI Expense & Budget Prediction <span class="badge-ai">Predictive Analytics</span></h1>
+                <p>Statistical burn-rate forecasting, end-of-month projections, and calibrated next-month budgets</p>
+            </div>
+            <a href="{% url 'dashboard' %}" class="nav-btn">Return to Dashboard</a>
+        </div>
+
+        <!-- Flash Messages -->
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="message-alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Risk & Pace Banner -->
+        <div class="risk-banner">
+            <div class="risk-left">
+                <div class="risk-pill" style="background: {{ eom.risk_color }};">
+                    {{ eom.risk_level }} Risk
+                </div>
+                <div class="risk-info">
+                    <h3>Pace Status: {{ eom.risk_level }} Overspending Probability</h3>
+                    <p>Day {{ eom.days_elapsed }} of {{ eom.days_in_month }} in {{ current_month_name }} ({{ eom.days_remaining }} days remaining)</p>
+                </div>
+            </div>
+            <div class="risk-meta">
+                {% if eom.exhaustion_date %}
+                    <div class="risk-meta-number" style="color: #ef4444;">{{ eom.exhaustion_date }}</div>
+                    <div class="risk-meta-label">Predicted Budget Exhaustion Date</div>
+                {% else %}
+                    <div class="risk-meta-number" style="color: #10b981;">Comfortable Pace</div>
+                    <div class="risk-meta-label">Within Monthly Budget Limits</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- EOM 4-Metric Grid -->
+        <div class="grid-4">
+            <div class="card">
+                <div class="card-label">
+                    <span>Spent So Far</span>
+                    <span>📊</span>
+                </div>
+                <div class="card-val">₹{{ eom.spent_so_far }}</div>
+                <div class="card-sub">{{ eom.days_elapsed }} days recorded</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">
+                    <span>Daily Burn Rate</span>
+                    <span>🔥</span>
+                </div>
+                <div class="card-val">₹{{ eom.blended_daily_rate }}/day</div>
+                <div class="card-sub">Blended current & historical rate</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">
+                    <span>Projected Month-End</span>
+                    <span>🎯</span>
+                </div>
+                <div class="card-val" style="color: var(--primary);">₹{{ eom.projected_eom_total }}</div>
+                <div class="card-sub">Estimated total at day {{ eom.days_in_month }}</div>
+            </div>
+
+            <div class="card">
+                <div class="card-label">
+                    <span>Current Budget Variance</span>
+                    <span>⚡</span>
+                </div>
+                <div class="card-val" style="{% if eom.budget_variance < 0 %}color: var(--danger);{% else %}color: var(--success);{% endif %}">
+                    {% if eom.monthly_budget > 0 %}
+                        {% if eom.budget_variance < 0 %}− ₹{{ eom.budget_variance|stringformat:".2f"|slice:"1:" }} deficit{% else %}+ ₹{{ eom.budget_variance }} surplus{% endif %}
+                    {% else %}
+                        No Budget
+                    {% endif %}
+                </div>
+                <div class="card-sub">Budget: ₹{{ eom.monthly_budget }}</div>
+            </div>
+        </div>
+
+        <!-- Next Month Recommended Budget Card -->
+        <div class="rec-budget-card">
+            <div class="rec-budget-info">
+                <h3>Recommended Budget for {{ next_pred.next_month_name }}</h3>
+                <div class="rec-budget-amount">₹{{ budget_rec.recommended_budget|floatformat:0 }}</div>
+                <div class="rec-budget-note">
+                    <strong>Model Rationale:</strong> Predicted expenses: <strong>₹{{ next_pred.total_predicted_expense }}</strong>. {{ budget_rec.budget_note }}
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'prediction:apply_budget' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-apply">
+                    ⚡ Apply Recommended Budget
+                </button>
+            </form>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+            <!-- Chart 1: Current vs Predicted vs Budget -->
+            <div class="chart-box">
+                <div class="chart-box-title">Month-End Trajectory Comparison</div>
+                <div class="chart-box-subtitle">Spent to-date vs Projected EOM vs Monthly Budget</div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="eomChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Category Breakdown Prediction -->
+            <div class="chart-box">
+                <div class="chart-box-title">Predicted Spending for {{ next_pred.next_month_name }}</div>
+                <div class="chart-box-subtitle">Category-wise statistical forecast using EWMA model</div>
+                <div class="chart-canvas-wrap">
+                    <canvas id="catPredChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: AI Insights -->
+        <div class="section-header">
+            <span>💡</span> AI Financial Insights & Prescriptions
+        </div>
+
+        <div class="insights-grid">
+            {% for tip in insights %}
+                <div class="insight-card">
+                    <div class="insight-icon">{{ tip.icon }}</div>
+                    <div class="insight-content">
+                        <h4>{{ tip.title }}</h4>
+                        <p>{{ tip.text }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="insight-card">
+                    <div class="insight-icon">ℹ️</div>
+                    <div class="insight-content">
+                        <h4>Logging in Progress</h4>
+                        <p>Log a few more income and expense records to unlock deeper algorithmic financial tips.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Section: Category Forecast Breakdown Table -->
+        <div class="section-header">
+            <span>📋</span> Category Forecast & Budget Allocations ({{ next_pred.next_month_name }})
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Spent This Month</th>
+                        <th>Predicted Next Month</th>
+                        <th>Recommended Category Limit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat, val in next_pred.predicted_categories.items %}
+                        <tr>
+                            <td class="cat-badge">{{ cat }}</td>
+                            <td>₹{{ eom.current_cat_breakdown|default_if_none:"0" }}</td>
+                            <td class="num-bold">₹{{ val }}</td>
+                            <td style="color: var(--primary); font-weight: 600;">
+                                ₹{{ val|floatformat:0 }}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--text-muted);">
+                                No category expenditure data available yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Chart.js Setup Script -->
+    <script>
+        Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+        Chart.defaults.color = "#64748b";
+
+        function fmtINR(n) {
+            return '₹' + Number(n).toLocaleString('en-IN', {
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            });
+        }
+
+        // 1. Month-End Comparison Chart
+        const eomCanvas = document.getElementById('eomChart');
+        if (eomCanvas) {
+            const spent = {{ eom_spent }};
+            const projected = {{ eom_projected }};
+            const budget = {{ current_budget }};
+            const rec = {{ rec_budget }};
+
+            new Chart(eomCanvas, {
+                type: 'bar',
+                data: {
+                    labels: ['Spent So Far', 'Projected EOM', 'Current Budget'],
+                    datasets: [{
+                        label: 'Amount',
+                        data: [spent, projected, budget],
+                        backgroundColor: ['#0ea5e9', '#6366f1', '#10b981'],
+                        borderRadius: 8,
+                        barThickness: 45
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => ' ' + fmtINR(ctx.parsed.y)
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f1f5f9' },
+                            ticks: { callback: v => fmtINR(v) }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // 2. Next Month Category Forecast Donut
+        const catCanvas = document.getElementById('catPredChart');
+        if (catCanvas) {
+            const catNames = {{ cat_names_json|safe }};
+            const catValues = {{ cat_values_json|safe }};
+
+            const colors = ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+
+            if (catValues.length > 0) {
+                new Chart(catCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: catNames,
+                        datasets: [{
+                            data: catValues,
+                            backgroundColor: colors.slice(0, catNames.length),
+                            borderWidth: 2,
+                            borderColor: '#ffffff',
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 12,
+                                    usePointStyle: true,
+                                    pointStyle: 'circle'
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: ctx => ` ${ctx.label}: ${fmtINR(ctx.parsed)}`
+                                }
+                            }
+                        }
+                    }
+                });
+            } else {
+                catCanvas.parentElement.innerHTML = '<p style="text-align: center; color: #94a3b8; padding-top: 80px;">No historical categories to forecast yet.</p>';
+            }
+        }
+    </script>
+</body>
+</html>

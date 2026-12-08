@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recurring Income Streams - Smart Expense Analyzer</title>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
+        .navbar-logo {
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .navbar-title { font-size: 18px; font-weight: 700; }
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .nav-link { color: #cbd5e1; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 6px 12px; border-radius: 6px; }
+        .nav-link:hover, .nav-link.active { color: white; background: rgba(255, 255, 255, 0.12); }
+
+        .container { max-width: 1100px; margin: 32px auto; padding: 0 24px; }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .header-title h1 { font-size: 24px; font-weight: 700; }
+        .header-title p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+
+        .alert {
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+        .banner-auto {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            border-radius: 12px;
+            padding: 22px 28px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .banner-content h2 { font-size: 20px; font-weight: 700; }
+        .banner-content p { font-size: 13.5px; opacity: 0.9; margin-top: 4px; max-width: 600px; }
+        .btn-process {
+            background: white;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 11px 22px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        .btn-process:hover { background: #f1f5f9; transform: translateY(-1px); }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 850px) {
+            .layout-grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+        .card-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; }
+
+        .form-group { margin-bottom: 16px; }
+        label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 13.5px;
+            font-family: inherit;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+
+        .btn-save {
+            width: 100%;
+            padding: 11px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn-save:hover { background: var(--primary-hover); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: #f8fafc;
+            padding: 12px 14px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+        td {
+            padding: 14px;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .status-active { background: #d1fae5; color: #047857; }
+        .status-inactive { background: #f1f5f9; color: #64748b; }
+
+        .btn-mini {
+            padding: 4px 10px;
+            font-size: 11.5px;
+            border-radius: 5px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+        }
+        .btn-mini:hover { background: #f8fafc; }
+        .btn-del-mini { color: var(--danger); border-color: #fecaca; background: #fff; }
+        .btn-del-mini:hover { background: #fee2e2; }
+
+        .empty-stream { text-align: center; padding: 40px 10px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            <div class="navbar-logo">₹</div>
+            <span class="navbar-title">Smart Expense Analyzer</span>
+        </a>
+        <nav class="nav-links">
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'expense:expense_list' %}" class="nav-link">Expenses</a>
+            <a href="{% url 'income:income_list' %}" class="nav-link active">Incomes</a>
+            <a href="{% url 'budget:set_budget' %}" class="nav-link">Budget</a>
+            <a href="{% url 'prediction:dashboard' %}" class="nav-link">AI Forecast</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'info' %}alert-info{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="page-header">
+            <div class="header-title">
+                <h1>🔄 Recurring Income Engine</h1>
+                <p>Automate regular cash inflows like monthly salaries, retainers, and rental receipts</p>
+            </div>
+            <div>
+                <a href="{% url 'income:income_list' %}" style="font-size: 13.5px; color: var(--primary); text-decoration: none; font-weight: 600;">← Back to Income List</a>
+            </div>
+        </div>
+
+        <div class="banner-auto">
+            <div class="banner-content">
+                <h2>Total Active Monthly Inflow: ₹{{ total_active_sum }}</h2>
+                <p>Click below to automatically create this month's regular income records for all active recurring streams if not yet credited.</p>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="process_due">
+                <button type="submit" class="btn-process">⚡ Credit Due Streams Now</button>
+            </form>
+        </div>
+
+        <div class="layout-grid">
+
+            <!-- Add Recurring Stream Form -->
+            <div class="card">
+                <div class="card-title">+ Add Recurring Stream</div>
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="create">
+
+                    <div class="form-group">
+                        <label>Income Source / Title *</label>
+                        <input type="text" name="source" placeholder="e.g. Tech Corp Salary" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expected Amount (₹) *</label>
+                        <input type="number" step="0.01" min="0.01" name="amount" placeholder="65000" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Frequency *</label>
+                        <select name="frequency" class="form-control">
+                            {% for f_val, f_lbl in frequencies %}
+                                <option value="{{ f_val }}">{{ f_lbl }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Credit Day of Month (1 - 31) *</label>
+                        <input type="number" name="credit_day" min="1" max="31" value="1" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Notes (Optional)</label>
+                        <input type="text" name="description" placeholder="Direct deposit to salary account" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn-save">+ Register Recurring Stream</button>
+                </form>
+            </div>
+
+            <!-- Existing Recurring Streams Table -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="padding: 20px 24px; border-bottom: 1px solid var(--border);">
+                    <div class="card-title" style="margin-bottom: 0;">Registered Recurring Inflows ({{ recurring_streams|length }})</div>
+                </div>
+
+                {% if recurring_streams %}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Source</th>
+                                <th>Amount</th>
+                                <th>Frequency</th>
+                                <th>Credit Day</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stream in recurring_streams %}
+                                <tr>
+                                    <td style="font-weight: 600;">
+                                        {{ stream.source }}
+                                        {% if stream.description %}
+                                            <div style="font-size: 11px; color: var(--text-muted); font-weight: normal;">{{ stream.description }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td style="font-weight: 700; color: var(--success);">₹{{ stream.amount }}</td>
+                                    <td style="text-transform: capitalize;">{{ stream.frequency }}</td>
+                                    <td>Day {{ stream.credit_day }}</td>
+                                    <td>
+                                        <span class="status-badge {% if stream.is_active %}status-active{% else %}status-inactive{% endif %}">
+                                            {% if stream.is_active %}Active{% else %}Paused{% endif %}
+                                        </span>
+                                    </td>
+                                    <td style="text-align: right;">
+                                        <form method="POST" style="display: inline-block;">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="toggle">
+                                            <input type="hidden" name="pk" value="{{ stream.id }}">
+                                            <button type="submit" class="btn-mini">
+                                                {% if stream.is_active %}Pause{% else %}Activate{% endif %}
+                                            </button>
+                                        </form>
+
+                                        <form method="POST" style="display: inline-block; margin-left: 4px;" onsubmit="return confirm('Delete this recurring income?');">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete">
+                                            <input type="hidden" name="pk" value="{{ stream.id }}">
+                                            <button type="submit" class="btn-mini btn-del-mini">✕</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="empty-stream">
+                        <div style="font-size: 36px; margin-bottom: 8px;">🔄</div>
+                        <h4>No Recurring Inflows Registered</h4>
+                        <p style="font-size: 13px; margin-top: 4px;">Add your monthly salary or regular retainer above to automate monthly credits.</p>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Expense - Smart Expense Analyzer</title>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
+        .navbar-logo {
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .navbar-title { font-size: 18px; font-weight: 700; }
+        .container { max-width: 520px; margin: 40px auto; padding: 0 20px; }
+        .form-card {
+            background: white;
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+        .form-header { text-align: center; margin-bottom: 24px; }
+        .form-header h1 { font-size: 22px; font-weight: 700; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+        textarea.form-control { height: 80px; resize: vertical; }
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn-submit:hover { background: #4338ca; }
+        .back-link { text-align: center; margin-top: 18px; font-size: 13.5px; }
+        .back-link a { color: var(--text-muted); text-decoration: none; }
+        .back-link a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            <div class="navbar-logo">₹</div>
+            <span class="navbar-title">Smart Expense Analyzer</span>
+        </a>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Edit Expense</h1>
+                <p>Update transaction details</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Amount (₹) *</label>
+                    <input type="number" name="amount" step="0.01" min="0.01" value="{{ expense.amount }}" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select name="category" class="form-control" required>
+                        {% for cat_val, cat_label in categories %}
+                            <option value="{{ cat_val }}" {% if expense.category == cat_val %}selected{% endif %}>{{ cat_label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" name="date" value="{{ expense.date|date:'Y-m-d' }}" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description / Merchant</label>
+                    <textarea name="description" class="form-control">{{ expense.description }}</textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Save Changes</button>
+            </form>
+
+            <div class="back-link">
+                <a href="{% url 'expense:expense_list' %}">← Cancel and Back</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

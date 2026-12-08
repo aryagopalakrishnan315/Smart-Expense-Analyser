@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Incomes - Smart Expense Analyzer</title>
+    <style>
+        :root {
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1e293b;
+            color: #ffffff;
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .navbar-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: white; }
+        .navbar-logo {
+            background: var(--primary);
+            color: white;
+            font-weight: 800;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .navbar-title { font-size: 18px; font-weight: 700; }
+        .nav-links { display: flex; align-items: center; gap: 12px; }
+        .nav-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 32px auto;
+            padding: 0 24px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .header-title h1 { font-size: 24px; font-weight: 700; }
+        .header-title p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+        .header-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .btn {
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; transform: translateY(-1px); }
+        .btn-recurring {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+        .btn-recurring:hover { opacity: 0.95; transform: translateY(-1px); }
+
+        .alert {
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .stat-label { font-size: 12px; text-transform: uppercase; font-weight: 600; color: var(--text-muted); }
+        .stat-val { font-size: 24px; font-weight: 700; margin-top: 6px; }
+        .stat-val-success { color: var(--success); }
+
+        .filter-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+        .filter-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) auto;
+            gap: 14px;
+            align-items: end;
+        }
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13.5px;
+            background: #fff;
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: #f8fafc; border-bottom: 1px solid var(--border); }
+        th {
+            padding: 14px 18px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: left;
+        }
+        td {
+            padding: 14px 18px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+        tr:hover td { background: #fdfdfe; }
+        .amount-col { font-weight: 700; color: var(--success); }
+        .badge-recurring {
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .btn-action {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .btn-edit { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+        .btn-delete { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; margin-left: 6px; }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+        .page-links { display: flex; gap: 6px; }
+        .page-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 13px;
+        }
+        .page-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .empty-state { padding: 60px 20px; text-align: center; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="{% url 'dashboard' %}" class="navbar-brand">
+            <div class="navbar-logo">₹</div>
+            <span class="navbar-title">Smart Expense Analyzer</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a>
+            <a href="{% url 'expense:expense_list' %}" class="nav-link">Expenses</a>
+            <a href="{% url 'income:income_list' %}" class="nav-link active">Incomes</a>
+            <a href="{% url 'budget:set_budget' %}" class="nav-link">Budget</a>
+            <a href="{% url 'prediction:dashboard' %}" class="nav-link">AI Forecast</a>
+            <a href="{% url 'financial_report' %}" class="nav-link">Reports</a>
+            <a href="{% url 'notifications:list' %}" class="nav-link">Alerts</a>
+        </nav>
+
+        <div>
+            <a href="{% url 'logout' %}" style="color: #f87171; text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 12px; border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 6px;">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'info' %}alert-info{% else %}alert-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="page-header">
+            <div class="header-title">
+                <h1>Income Records</h1>
+                <p>Manage salary, client payments, investments, and recurring income streams</p>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'income:recurring_list' %}" class="btn btn-recurring">
+                    <span>🔄</span> Manage Recurring Income ({{ recurring_count }})
+                </a>
+                <a href="{% url 'income:add_income' %}" class="btn btn-success">
+                    <span>+</span> Add Income
+                </a>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-label">Total Inflow Shown</div>
+                <div class="stat-val stat-val-success">₹{{ total_filtered_amount }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Transactions</div>
+                <div class="stat-val">{{ total_count }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Active Recurring Stream Target</div>
+                <div class="stat-val" style="color: #6366f1;">₹{{ recurring_monthly_sum }}/mo</div>
+            </div>
+        </div>
+
+        <div class="filter-card">
+            <form method="GET" class="filter-form">
+                <div class="form-group">
+                    <label>Search Source / Description</label>
+                    <input type="text" name="q" value="{{ query }}" placeholder="Salary, consulting..." class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>From Date</label>
+                    <input type="date" name="start_date" value="{{ start_date }}" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label>To Date</label>
+                    <input type="date" name="end_date" value="{{ end_date }}" class="form-control">
+                </div>
+
+                <div>
+                    <button type="submit" class="btn" style="background: var(--primary); color: white; padding: 9px 18px;">Filter</button>
+                    {% if query or start_date or end_date %}
+                        <a href="{% url 'income:income_list' %}" class="btn" style="background: #e2e8f0; color: #475569; padding: 9px 14px; margin-left: 6px;">Reset</a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+
+        <div class="table-card">
+            {% if page_obj %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Source</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inc in page_obj %}
+                            <tr>
+                                <td style="font-weight: 500;">{{ inc.date|date:"d M Y" }}</td>
+                                <td style="font-weight: 600;">{{ inc.source }}</td>
+                                <td>{{ inc.description|default:"—" }}</td>
+                                <td class="amount-col">+ ₹{{ inc.amount }}</td>
+                                <td>
+                                    {% if inc.is_recurring %}
+                                        <span class="badge-recurring">Recurring</span>
+                                    {% else %}
+                                        <span style="font-size: 12px; color: var(--text-muted);">Standard</span>
+                                    {% endif %}
+                                </td>
+                                <td style="text-align: right;">
+                                    <a href="{% url 'income:edit_income' pk=inc.id %}" class="btn-action btn-edit">Edit</a>
+                                    <a href="{% url 'income:delete_income' pk=inc.id %}" class="btn-action btn-delete">Delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <span>Showing page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                    <div class="page-links">
+                        {% if page_obj.has_previous %}
+                            <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if start_date %}&start_date={{ start_date }}{% endif %}{% if end_date %}&end_date={{ end_date }}{% endif %}" class="page-btn">← Prev</a>
+                        {% endif %}
+
+                        <span class="page-btn active">{{ page_obj.number }}</span>
+
+                        {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if start_date %}&start_date={{ start_date }}{% endif %}{% if end_date %}&end_date={{ end_date }}{% endif %}" class="page-btn">Next →</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+            {% else %}
+                <div class="empty-state">
+                    <div style="font-size: 40px; margin-bottom: 12px;">💰</div>
+                    <h3>No Income Entries Found</h3>
+                    <p style="margin-top: 6px;">Add your first income stream or process recurring entries.</p>
+                    <div style="margin-top: 16px;">
+                        <a href="{% url 'income:add_income' %}" class="btn btn-success">Add Income</a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>
